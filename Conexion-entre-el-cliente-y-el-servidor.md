@@ -25,6 +25,13 @@ El **Receiver del cliente** recibe todos los mensajes provenientes del
 servidor y los envía a **todos los `ResponseListener` registrados**.\
 Cada listener decide si reaccionar o ignorar el mensaje.\
 
+### Hilos
+
+En cada cliente hay tres hilos:
+- Un hilo para recibir respuestas.
+- Un hilo para enviar peticiones.
+- El hilo principal donde corren las salas con Qt en un momento y el gameloop con SDL en otro.
+
 ### Sincronización
 
 Receiver y Sender son dos hilos aparte del principal.
@@ -58,6 +65,18 @@ Esto significa que:
 -   Se la envía a **todos los controladores registrados**.\
 -   Cada controlador puede **reaccionar o ignorar** la petición según el
     tipo.
+
+### Hilos
+
+El servidor utiliza:
+
+- El hilo principal que inicializa los otros hilos y se queda en escuchando por entrada estandar si se escribe una 'q' para cerrar el servidor.
+- Un hilo del aceptador, que escucha si un nuevo cliente quiere establecer un servidor.
+- Por cada cliente hay 3 hilos:
+  - Un hilo para escuchar peticiones del cliente.
+  - Otro hilo para enviar respuestas al cliente.
+  - Un tercer hilo que maneja a los controladores individuales para que no haya deadlocks cuando un listener se quiere desuscribir en medio de un callback.
+- Un hilo por cada gameloop (una vez que se inicio partida).
 
 ### Sincronización
 
