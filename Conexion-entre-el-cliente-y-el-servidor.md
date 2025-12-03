@@ -66,6 +66,28 @@ Esto significa que:
 -   **Colas internas** en el gameloop, que produce snapshots a
     intervalos fijos.
 
-### Véase también
+## Api / Listener
 
-Para saber sobre que mensajes se intercambian entre el cliente y el servidor, véase [Protocolo](https://github.com/juli-rivero/need-for-speed-g25/wiki/Protocolo)
+### Cliente
+
+Para solicitar cambios al servidor se utiliza una Api, para recibirlos se hereda de Connexion::Listener y se sobreescribe la función.
+
+- Para obtener todas las sesiones activas se utiliza `request_search_all_sessions` y se recibe por `on_search_response`.
+- Para unirse a una sesion se utiliza `request_join_session` y se recibe, en caso de exito, por `on_join_response`, el cual proporciona información más detallada sobre la sesión y sobre los coches disponibles.
+- Para obtener la información de la capacidad máxima de las sesiones y saber que mapas hay, para definirlo antes de crear una sesió, se utiliza `request_static_session_data` y se recibe por `on_static_session_data_response`.
+- Cuando se crea una session, se une al mismo tiempo, se utiliza `request_create_and_join_session` y se recibe por `request_join_session`.
+- Para salir de una sesion, se utiliza `request_leave_current_session` y se recibe una respuesta por `on_leave_response`.
+- Para setear que coche se elige, se utiliza `choose_car` y se recibe por `on_session_snapshot`.
+- Para declarar que se esta listo para la partida, se utiliza `set_ready` y se recibe por `on_session_snapshot`.
+- Una vez se empieza la partida (todos los jugadores estan listos), se recibe informacion sobre el mapa por `on_start_game`
+- Cuando se cambia de circuito, se recibe un paquete sobre el nuevo circuito por `on_new_race`
+- En partida, se pueden enviar acciones con `start_turning`, `stop_turning`, `start_accelerating`, `stop_accelerating`, `start_breaking`, `stop_breaking`, `start_using_nitro`, `cheat` y `upgrade`. Todo cambio se ve reflejado en los continuos `on_game_snapshot`
+- Las colisiones no aparecen en cada snapshot. Además es importante cada colision, no como los snapshots que se pueden ignorar y quedarse con el último de estos. Por este motivo, las colisiones se reciben como eventos en `on_collision_event`.
+
+### Server
+
+Los mensajes recibidos y enviados por el servidor son inversos a los de los clientes, todo lo que el cliente envía como peticiones, el servidor lo recibe como peticiones, y todo lo que el cliente recibe como respuestas, el servidor las envia como respuestas.
+
+## Véase también
+
+Para saber sobre cómo los mensajes se intercambian entre el cliente y el servidor, véase [Protocolo](https://github.com/juli-rivero/need-for-speed-g25/wiki/Protocolo)
