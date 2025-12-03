@@ -65,3 +65,7 @@ Esto significa que:
     clientes (monitor de clientes, monitor de salas, sala accedida por multiples clientes).\
 -   **Colas internas** en el gameloop, que produce snapshots a
     intervalos fijos.
+
+### Véase también
+
+Para saber sobre que mensajes se intercambian entre el cliente y el servidor, véase [Protocolo](https://github.com/juli-rivero/need-for-speed-g25/wiki/Protocolo)
