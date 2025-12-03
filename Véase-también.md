@@ -1,0 +1,1 @@
+Para saber sobre que mensajes se intercambian entre el cliente y el servidor, véase [Protocolo](https://github.com/juli-rivero/need-for-speed-g25/wiki/Protocolo)
