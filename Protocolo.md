@@ -11,6 +11,8 @@ Los senders y receivers, a fin de cuentas, solo envían las estructuras `dto::Re
 
 Se puede inundar en los archivos de `common/dto` para entender como cada estructura se encarga de enviar o recibir los atributos que tiene, sin acceder a atributos de atributos. Cada atributo "sabe" cómo ser enviado o recibido debido al correcto uso de los operadores `>>` `<<` ya mencionados.
 
+El protocolo usa internamente un `Socket` provisto por la catedra Veiga, Taller de Programación.
+
 ## Interfaces de Protocol
 
 La clase `Protocol` implementa `ProtocolReceiver` y `ProtocolSender`, de tal forma que los `Receiver` solo utilizan `ProtocolReceiver` y los Sender solo `ProtocolSender`
