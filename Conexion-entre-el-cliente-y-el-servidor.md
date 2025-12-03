@@ -34,8 +34,9 @@ con las estructuras que sean mas convenientes
 -   **Qt** utiliza
     `QMetaObject::invokeMethod(..., Qt::QueuedConnection)` para reenviar
     eventos al hilo principal.\
--   **SDL** utiliza una cola thread-safe provista por la cátedra para
-    procesar eventos en el hilo del juego.
+-   **SDL** utiliza:
+    - Dos mutexes para la sincronización de elementos en los que sólamente se necesita conseguir el más reciente, como los snapshots e información de la última carrera
+    - Una cola provista por la cátedra para la sincronización de elementos en donde todos son importantes, como los eventos de colisiones recibidas.
 
 ## Servidor
 
@@ -57,10 +58,6 @@ Esto significa que:
 -   Se la envía a **todos los controladores registrados**.\
 -   Cada controlador puede **reaccionar o ignorar** la petición según el
     tipo.
-
-Como los controladores se crean dinámicamente, si llega una petición
-destinada a un controlador que **todavía no existe**, simplemente es
-ignorada.\
 
 ### Sincronización
 
