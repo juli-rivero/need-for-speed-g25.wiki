@@ -7,18 +7,18 @@ Dicho componente se implemento exclusivamente utilizando [los bindings de SDL2 p
 Las siguientes teclas se soportan en el cliente:
 | Tecla | Accion |
 | --- | --- |
-| Arriba / W | Acelerar |
-| Abajo / S | Desacelerar |
-| Izquierda / A | Girar a la izquierda |
-| Derecha / D | Girar a la derecha |
-| Barra espaciadora | Activar nitro |
+| Arriba / W | Acelerar. |
+| Abajo / S | Desacelerar. |
+| Izquierda / A | Girar a la izquierda. |
+| Derecha / D | Girar a la derecha. |
+| Barra espaciadora | Activar nitro. |
 | 1 | Durante carreras, aplicar mejora a aceleracion. |
 | 2 | Durante carreras, aplicar mejora a velocidad maxima. |
 | 3 | Durante carreras, aplicar mejora a nitro.
 | 4 | Durante carreras, aplicar mejora a la vida actual. |
-| Alt + V | Trampa - Vida infinita |
-| Alt + G | Trampa - Ganar instantáneamente |
-| Alt + P | Trampa - Destruir todos los coches instantáneamente. |
+| Alt + V | Trampa (Vida infinita). |
+| Alt + G | Trampa (Ganar instantáneamente). |
+| Alt + P | Trampa (Destruir todos los coches instantáneamente). |
 
 ## Estructura
 
