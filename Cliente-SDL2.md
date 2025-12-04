@@ -22,6 +22,8 @@ Las siguientes teclas se soportan en el cliente:
 
 ## Estructura
 
+<img width="908" height="387" alt="image" src="https://github.com/user-attachments/assets/b73fbc80-8b67-4e1d-9138-0bdce217f6c7" />
+
 Internamente el provecto se encuentra dividido en las siguientes clases principales:
 
 | Clase | Descripción |
